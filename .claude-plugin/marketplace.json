@@ -1,0 +1,21 @@
+{
+  "name": "burp-suite-marketplace",
+  "owner": {
+    "name": "Nishanth",
+    "email": "samplehisn@gmail.com"
+  },
+  "metadata": {
+    "description": "Burp Suite Professional MCP integration for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "burp-suite-scanner",
+      "source": {
+        "source": "github",
+        "repo": "nishanthvtem/burp-suite-mcp"
+      },
+      "description": "Run authenticated Burp Suite Pro scans and extract vulnerability findings via MCP.",
+      "version": "1.0.0"
+    }
+  ]
+}

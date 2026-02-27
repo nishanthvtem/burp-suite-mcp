@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/dist/mcpb-manifest.schema.json",
+  "manifest_version": "0.1",
+  "name": "burp-scanner",
+  "display_name": "Burp Suite Scanner",
+  "version": "1.0.0",
+  "description": "Run authenticated Burp Suite Pro scans and extract vulnerability findings via MCP.",
+  "author": {
+    "name": "Nishanth",
+    "email": "samplehisn@gmail.com"
+  },
+  "server": {
+    "type": "python",
+    "entry_point": "server/main.py",
+    "mcp_config": {
+      "command": "python",
+      "args": [
+        "${__dirname}/server/main.py"
+      ],
+      "env": {
+        "BURP_URL": "${user_config.burp_url}",
+        "BURP_API_KEY": "${user_config.burp_api_key}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "start_scan",
+      "description": "Start a Burp Suite authenticated scan on a given URL"
+    },
+    {
+      "name": "get_scan_status",
+      "description": "Check the progress and metrics of a running scan"
+    },
+    {
+      "name": "get_scan_results",
+      "description": "Extract all vulnerability findings from a scan"
+    },
+    {
+      "name": "run_full_scan",
+      "description": "Start a scan, wait for completion, and return all findings"
+    }
+  ],
+  "user_config": {
+    "burp_url": {
+      "type": "string",
+      "title": "Burp Suite URL",
+      "description": "URL where Burp Suite REST API is running",
+      "default": "http://localhost:1337",
+      "required": true
+    },
+    "burp_api_key": {
+      "type": "string",
+      "title": "Burp API Key",
+      "description": "Your Burp Suite REST API key (leave empty if none)",
+      "default": "",
+      "required": false,
+      "sensitive": true
+    }
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "burp-suite-scanner",
+  "display_name": "Burp Suite Scanner",
+  "version": "1.0.0",
+  "description": "Run authenticated Burp Suite Pro scans and extract vulnerability findings via MCP.",
+  "author": {
+    "name": "Nishanth",
+    "email": "samplehisn@gmail.com"
+  },
+  "license": "MIT",
+  "mcpServers": {
+    "burp-scanner": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/main.py"],
+      "env": {
+        "BURP_URL": "${BURP_URL}",
+        "BURP_API_KEY": "${BURP_API_KEY}"
+      }
+    }
+  },
+  "userConfig": {
+    "BURP_URL": {
+      "type": "string",
+      "title": "Burp Suite URL",
+      "description": "URL where Burp Suite REST API is running (e.g. http://localhost:1337)",
+      "default": "http://localhost:1337",
+      "required": true
+    },
+    "BURP_API_KEY": {
+      "type": "string",
+      "title": "Burp API Key",
+      "description": "Your Burp Suite REST API key (leave empty if none)",
+      "default": "",
+      "required": false,
+      "sensitive": true
+    }
+  }
+}
